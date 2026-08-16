@@ -1,5 +1,5 @@
 import { Title } from '@solidjs/meta';
-import { For, createEffect, createSignal, createStore, flush, onSettled } from 'solid-js';
+import { For, createEffect, createSignal, createStore, flush, onSettled, untrack } from 'solid-js';
 
 import Note from '../components/Note';
 import Counter from '../components/Counter';
@@ -25,7 +25,10 @@ export default function EffectsPage() {
   );
 
   onSettled(() => {
-    setSettledAt(new Date().toISOString().slice(11, 19));
+    const stamp = new Date().toISOString().slice(11, 19);
+    untrack(() => {
+      if (settledAt() === '—') setSettledAt(stamp);
+    });
   });
 
   return (

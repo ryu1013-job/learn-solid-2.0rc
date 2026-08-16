@@ -17,7 +17,7 @@ export default function User(props: RouteProps<'/users/:id'>) {
 
   return (
     <section class="panel">
-      <Title>{`${user().name} - Solid 2.0 RC Lab`}</Title>
+      <Title>{`User ${props.params.id} - Solid 2.0 RC Lab`}</Title>
       <h2>{user().name}</h2>
       <p class="muted">{user().title}</p>
       <Show
