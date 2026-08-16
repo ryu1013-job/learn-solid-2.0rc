@@ -10,8 +10,8 @@ Node.js 22+ を想定しています。
 
 ```bash
 cp .env.example .env
-npm install
-npm run dev
+pnpm install   # lockfile は pnpm。npm なら npm install --legacy-peer-deps
+pnpm dev
 ```
 
 <http://localhost:3000> がラボの入口です。`.env.example` の `SESSION_SECRET` はローカル用です。本番では `openssl rand -base64 32` で作り直してください。
@@ -51,9 +51,9 @@ npm run dev
 
 ## スクリプト
 
-- `npm run dev` — streaming SSR の開発サーバー
-- `npm run build` — `dist/client` と `dist/server`
-- `npm start` — 本番ハンドラ（`server.js`）
-- `npm test` — Counter（`flush()` が必要な例）と session スイート
+- `pnpm dev` — streaming SSR の開発サーバー
+- `pnpm build` — `dist/client` と `dist/server`
+- `pnpm start` — 本番ハンドラ（`server.js`）
+- `pnpm test` — Counter（`flush()` が必要な例）と session スイート
 
 プレビュードキュメント: [v2.solidjs.com](https://v2.solidjs.com)
